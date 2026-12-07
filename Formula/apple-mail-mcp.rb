@@ -3,8 +3,8 @@ class AppleMailMcp < Formula
 
   desc "Local Apple Mail MCP server with indexed search, triage, and verified sends"
   homepage "https://github.com/parasxos/apple-mail-mcp"
-  url "https://files.pythonhosted.org/packages/4c/7a/8a3aeb333fc746a332a5d9f4d37889516db32b3818f11329fd0ed50a26d9/apple_mailbox_mcp-1.8.3.tar.gz"
-  sha256 "d6f2cbc8557e11ebe16810bb46a61f80c5afa07a53b27c1ef2d694be1ebaf9d6"
+  url "https://files.pythonhosted.org/packages/3e/ea/1df65be78182bea43a29554e98279ae71a012ebea342cfaafc4192964bf7/apple_mailbox_mcp-1.8.4.tar.gz"
+  sha256 "f4151c9a10013c7135dc4a035129bc7240506689e5d1ae5a2c2f2e24d6e18b3a"
   license "MIT"
 
   depends_on "rust" => :build
