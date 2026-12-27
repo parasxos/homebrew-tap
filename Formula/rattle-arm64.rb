@@ -3,7 +3,7 @@ class RattleArm64 < Formula
   desc "Rattle compiler, native linker and live developer tools for Apple Silicon"
   homepage "https://github.com/parasxos/rattle-arm64"
   url "https://raw.githubusercontent.com/parasxos/rattle-arm64/413d91d2cd668ee17446b78d2d7be0aca1e7ccfa/rattle-tahoe-0.2.0.tar.gz"
-  version "0.3.0"
+  version "0.3.1"
   sha256 "42ad872f33c5a0cc84edd7461bdb995f0ea7b9ed98aa959a457ed314524ffb9e"
   license "Apache-2.0"
 
@@ -37,9 +37,9 @@ class RattleArm64 < Formula
   end
 
   resource "driver" do
-    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/394e513e02d7b049615cc5d08c476687fab1ae51/rattle-driver-0.3.0.tar.gz"
-    version "0.3.0"
-    sha256 "aab4e736727974fb12e9fdd2816daf8badd4d247b7b6db3e3a43181fdbc9b474"
+    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/e9ae9efde6a5931ffd6ae56ec56da95292c933c9/rattle-driver-0.3.1.tar.gz"
+    version "0.3.1"
+    sha256 "47bbfc0e0bac0e8b2644d4613240dc878f862361d7009b4ff4970543e280ae15"
   end
 
   def install
@@ -73,6 +73,7 @@ class RattleArm64 < Formula
     end
     resource("driver").stage do
       system "/usr/bin/shasum", "-a", "256", "-c", "SHA256SUMS"
+      system "/usr/bin/codesign", "--verify", "--strict", "rattle-emit"
       (libexec/"share/rattle/host").install Dir["*"]
     end
     bin.install_symlink libexec/"bin/rattle-host" => "rattle"
@@ -87,6 +88,7 @@ class RattleArm64 < Formula
   test do
     assert_match "usage: rattle", shell_output("#{bin}/rattle --help")
     assert_predicate libexec/"share/rattle/library/std/src/lib.rt", :file?
+    assert_predicate libexec/"share/rattle/host/rattle-emit", :executable?
     system bin/"rattle-mac", libexec/"examples/hello.rt", "--quick", "-o", testpath/"quick"
     assert_equal "Hello from ARM64\n", shell_output(testpath/"quick")
     %w[rt crates].each do |extension|
