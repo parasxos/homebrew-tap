@@ -3,7 +3,7 @@ class RattleArm64 < Formula
   desc "Rattle compiler, native linker and live developer tools for Apple Silicon"
   homepage "https://github.com/parasxos/rattle-arm64"
   url "https://raw.githubusercontent.com/parasxos/rattle-arm64/413d91d2cd668ee17446b78d2d7be0aca1e7ccfa/rattle-tahoe-0.2.0.tar.gz"
-  version "0.3.1"
+  version "0.3.2"
   sha256 "42ad872f33c5a0cc84edd7461bdb995f0ea7b9ed98aa959a457ed314524ffb9e"
   license "Apache-2.0"
 
@@ -37,9 +37,9 @@ class RattleArm64 < Formula
   end
 
   resource "driver" do
-    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/e9ae9efde6a5931ffd6ae56ec56da95292c933c9/rattle-driver-0.3.1.tar.gz"
-    version "0.3.1"
-    sha256 "47bbfc0e0bac0e8b2644d4613240dc878f862361d7009b4ff4970543e280ae15"
+    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/ac98ec749e32a595f522115b27f6163ac27e7e6f/rattle-driver-0.3.2.tar.gz"
+    version "0.3.2"
+    sha256 "1a9073de68bdcde0284381249fd3bc441494ee7a354e00d2cf8ff46fcbb0eeb1"
   end
 
   def install
