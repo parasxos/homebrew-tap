@@ -2,9 +2,9 @@
 class RattleArm64 < Formula
   desc "Rattle compiler, native linker and live developer tools for Apple Silicon"
   homepage "https://github.com/parasxos/rattle-arm64"
-  url "https://raw.githubusercontent.com/parasxos/rattle-arm64/0e874ef3f41faa1faed661222d1152e8e46a52d5/rattle-tahoe-0.4.0.tar.gz"
-  version "0.4.0"
-  sha256 "6b263964721a09e463ff7d987310e987621ed6d18c20f4c81986d3d8e09ac5d7"
+  url "https://raw.githubusercontent.com/parasxos/rattle-arm64/8c164f5f131ac1e30a01f71ec8bc34d6f4a13fd6/rattle-tahoe-0.4.1.tar.gz"
+  version "0.4.1"
+  sha256 "8cfe1223a8ec83445d794312332eb5ceb89ca6c98f15bcf34c55f7336b7c6828"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -13,39 +13,39 @@ class RattleArm64 < Formula
   depends_on "python@3.13"
 
   resource "host-a" do
-    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/0e874ef3f41faa1faed661222d1152e8e46a52d5/rattle-host-0.4.0.tar.xz.a"
-    version "0.4.0"
-    sha256 "56ed49f7add9bbcf8ad4611b55537717df6d5dc24cdfe92d0cdf46c5d19f768a"
+    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/8c164f5f131ac1e30a01f71ec8bc34d6f4a13fd6/rattle-host-0.4.1.tar.xz.a"
+    version "0.4.1"
+    sha256 "401355e3901eae0b5ae10931f567e8f5b1b3c09ed90fa3f3e7dcfd23bd16f766"
   end
 
   resource "host-b" do
-    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/0e874ef3f41faa1faed661222d1152e8e46a52d5/rattle-host-0.4.0.tar.xz.b"
-    version "0.4.0"
-    sha256 "60fba43d1c9d0f61d5296af2e7fde6669bc6eeaee97c91d244e970a820317e12"
+    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/8c164f5f131ac1e30a01f71ec8bc34d6f4a13fd6/rattle-host-0.4.1.tar.xz.b"
+    version "0.4.1"
+    sha256 "3a99e321da4b8d5f3583dcf0fd7f22a8420cc5d4fcb11a460fd86a1ad99847f1"
   end
 
   resource "host-c" do
-    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/0e874ef3f41faa1faed661222d1152e8e46a52d5/rattle-host-0.4.0.tar.xz.c"
-    version "0.4.0"
-    sha256 "b1cf3cb8520ee9dbde0bdae10270588854b564aaa4f74949b0ec75279e6a6c4d"
+    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/8c164f5f131ac1e30a01f71ec8bc34d6f4a13fd6/rattle-host-0.4.1.tar.xz.c"
+    version "0.4.1"
+    sha256 "e38620356da36ddc8a8adb32555946e59756bf777c5f7a24fda81eed3c556cfe"
   end
 
   resource "host-d" do
-    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/0e874ef3f41faa1faed661222d1152e8e46a52d5/rattle-host-0.4.0.tar.xz.d"
-    version "0.4.0"
-    sha256 "464389384ba3a1e976ea4466d5a93a06ef254f81047d57b667d4b80cf6814ec0"
+    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/8c164f5f131ac1e30a01f71ec8bc34d6f4a13fd6/rattle-host-0.4.1.tar.xz.d"
+    version "0.4.1"
+    sha256 "0cde13d647bad18d5a5a0aff03e89cefcc61c0e97384c7511ce13d417a0da156"
   end
 
   resource "driver" do
-    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/0e874ef3f41faa1faed661222d1152e8e46a52d5/rattle-driver-0.4.0.tar.gz"
-    version "0.4.0"
-    sha256 "a96ac99d6521ad7286c491b256816c860248cce0b07f6a826dc15e5727119d29"
+    url "https://raw.githubusercontent.com/parasxos/rattle-arm64/8c164f5f131ac1e30a01f71ec8bc34d6f4a13fd6/rattle-driver-0.4.1.tar.gz"
+    version "0.4.1"
+    sha256 "3fc572abaf0be1357b827917abed3aa6e09408c3a4363ec95479ef63a6a20b7f"
   end
 
   resource "proofs" do
-    url "https://github.com/parasxos/rattle-arm64/releases/download/v0.4.0/rattle-proofs-0.4.0.tar.xz"
-    version "0.4.0"
-    sha256 "92e968b5511abeba4374c82822a5584c13e9b3b3323d7200446e6df3a82799cf"
+    url "https://github.com/parasxos/rattle-arm64/releases/download/v0.4.1/rattle-proofs-0.4.1.tar.xz"
+    version "0.4.1"
+    sha256 "216b3da5667f53b95c29f2d346793c56ce83dd42d1dba2d0bb0d103efe1fa78d"
   end
 
   def install
@@ -65,7 +65,7 @@ class RattleArm64 < Formula
         IO.copy_stream(part.cached_download.to_s, stream)
       end
     end
-    archive.verify_checksum Checksum.new("7b39b40caa17ad4c36aa9d557cf8b7eb24d13cd25136fbd0abbd1d848918958a")
+    archive.verify_checksum Checksum.new("f802b7974a3d4e1a9ab04fbc2117fec79c8dd8830ce3c697dbc3caee2b9f4963")
     system "/usr/bin/tar", "-xJf", archive
     cd "rattle" do
       system "/usr/bin/shasum", "-a", "256", "-c", "SHA256SUMS"
@@ -92,7 +92,7 @@ class RattleArm64 < Formula
 
     records = resource("proofs")
     records.verify_download_integrity(records.cached_download)
-    (libexec/"share/rattle/proofs.sha256").write "92e968b5511abeba4374c82822a5584c13e9b3b3323d7200446e6df3a82799cf  rattle-proofs-0.4.0.tar.xz\n"
+    (libexec/"share/rattle/proofs.sha256").write "216b3da5667f53b95c29f2d346793c56ce83dd42d1dba2d0bb0d103efe1fa78d  rattle-proofs-0.4.1.tar.xz\n"
     system libexec/"tools/python3", "-IB", libexec/"share/rattle/host/install_proofs.py", records.cached_download
   end
 
