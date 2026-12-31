@@ -17,16 +17,17 @@ rattle-mac "$sample" -o "$(mktemp -d)/hello" --run
 
 [Mac guide](https://github.com/parasxos/rattle-arm64/blob/main/macos/package/dev/README.md) · [Browser demo](https://parasxos.github.io/rattle-arm64/#demo) · [Source and proof scope](https://github.com/parasxos/rattle-arm64)
 
-### Optional tests for Maraca
+### Test a Maraca starter
 
-Run these commands from the root of a standalone Maraca binary starter you trust.
+Rattle 0.4.2 includes the test runner. If you have an older version, run
+`brew upgrade parasxos/tap/rattle-arm64`. From the root of a standalone
+Maraca binary starter you trust, run
 
 ```sh
-brew install parasxos/tap/rattle-mac-test
-rattle-mac-test
+rattle-mac test
 ```
 
-Homebrew installs `rattle-arm64` if needed. The runner reuses its compiler and runs tests without checking proofs. [Maraca guide](https://github.com/parasxos/rattle-arm64/blob/main/community/maraca/README.md)
+Tests run without proof checking. [Try the overflow example](https://github.com/parasxos/rattle-arm64/blob/main/community/maraca/README.md).
 
 ## [Apple Mail MCP](https://github.com/parasxos/apple-mail-mcp)
 
